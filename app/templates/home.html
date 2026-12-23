@@ -1,0 +1,67 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero-grid">
+  <div class="hero-copy"><span class="eyebrow"><i></i> YOUR FUTURE STARTS HERE</span>
+    <h1>Curiosity today.<br><span>Impact tomorrow.</span></h1>
+    <p>Join a community built around discovery, meaningful work, and the confidence to shape what comes next.</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{ url_for('auth.register_page') }}">Start your
+        journey <b>→</b></a><a class="button button-outline" href="{{ url_for('auth.about') }}">Discover Northstar</a>
+    </div>
+    <div class="hero-metrics">
+      <div><b>{{ student_total }}</b><span>learners</span></div>
+      <div><b>{{ course_total }}</b><span>active courses</span></div>
+      <div><b>5</b><span>academic schools</span></div>
+    </div>
+  </div>
+  <div class="hero-photo-wrap"><img class="hero-photo" src="{{ url_for('static', filename='images/campus.jpg') }}"
+      alt="A university campus building">
+    <div class="photo-note"><span class="note-icon">✦</span><span><b>Ideas in motion</b><small>Make room for what's
+          possible.</small></span></div>
+    <div class="photo-orb"></div>
+  </div>
+</section>
+<section class="section-block">
+  <div class="section-heading">
+    <div><span class="eyebrow">LEARN BY DOING</span>
+      <h2>Find your next challenge</h2>
+    </div><a class="text-link" href="{{ url_for('auth.register_page') }}">Explore all programs →</a>
+  </div>
+  <div class="course-grid public-course-grid">{% for c in courses %}<article class="course-card">
+      <div class="course-art"><img src="{{ url_for('static', filename='images/classroom.jpg') }}"
+          alt="Students learning in a classroom"><span class="course-pill">{{ c.department }}</span></div>
+      <div class="course-info"><small>{{ c.course_code }} · {{ c.credit_hours }} credits</small>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.description|truncate(106) }}</p><span class="muted">{{ c.instructor }}</span>
+      </div>
+    </article>{% else %}<div class="empty-state">Course listings are being prepared. Check back soon.</div>{% endfor %}
+  </div>
+</section>
+<section class="feature-band">
+  <div><span class="eyebrow">A PLACE TO BELONG</span>
+    <h2>More than a classroom.<br>Room to become.</h2>
+    <p>From your first lecture to your biggest breakthrough, find the people, tools, and spaces that help you move
+      forward.</p><a class="button button-light" href="{{ url_for('auth.about') }}">Meet our university <b>→</b></a>
+  </div><img src="{{ url_for('static', filename='images/library.jpg') }}"
+    alt="A historic university library reading room">
+</section>
+<section class="section-block announcement-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">CAMPUS LIFE</span>
+      <h2>What's happening</h2>
+    </div><a class="text-link" href="{{ url_for('auth.login_page') }}">Student portal →</a>
+  </div>
+  <div class="announcement-grid">{% for a in announcements %}<article class="announcement-card"><span
+        class="date-chip">NORTHSTAR · UPDATE</span>
+      <h3>{{ a.title }}</h3>
+      <p>{{ a.content|truncate(180) }}</p><small>{{ a.created_at.strftime('%b %d, %Y') if a.created_at else ''
+        }}</small>
+    </article>{% else %}<article class="announcement-card"><span class="date-chip">STAY CURIOUS</span>
+      <h3>Good things are taking shape.</h3>
+      <p>University updates will appear here as soon as they are published.</p>
+    </article>{% endfor %}</div>
+</section>
+<section class="contact-strip">
+  <div><span class="eyebrow">HAVE A QUESTION?</span>
+    <h2>We're here to help you find your way.</h2>
+  </div><a class="button button-primary" href="{{ url_for('auth.contact') }}">Talk to our team →</a>
+</section>
+{% endblock %}

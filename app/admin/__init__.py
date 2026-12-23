@@ -1,0 +1,1 @@
+"""Administrative HTML routes."""

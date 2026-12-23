@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}<section class="page-heading"><span class="eyebrow">CONTACT NORTHSTAR</span>
+    <h1>Let's start a <span>conversation.</span></h1>
+    <p>Questions about programs, admissions, or campus life? Send our team a note.</p>
+</section>
+<div class="contact-layout">
+    <form class="panel form-stack" method="post" action="{{ url_for('auth.contact') }}"><input type="hidden"
+            name="csrf_token" value="{{ csrf_token() }}"><label>Your name<input name="name" required minlength="2"
+                maxlength="120" autocomplete="name"></label><label>Email address<input name="email" type="email"
+                required maxlength="254" autocomplete="email"></label><label>Subject<input name="subject" required
+                minlength="3" maxlength="160"></label><label>Message<textarea name="message" rows="6" required
+                minlength="10" maxlength="4000"></textarea></label><button class="button button-primary"
+            type="submit">Send message →</button></form>
+    <aside class="contact-card"><span class="eyebrow">VISIT OR WRITE</span>
+        <h2>Northstar University</h2>
+        <p>Office of Student Services<br>100 Discovery Avenue<br>Northstar City</p>
+        <div class="contact-detail"><span>✉</span><span><b>Email</b><br>hello@northstar.local</span></div>
+        <div class="contact-detail"><span>◷</span><span><b>Office hours</b><br>Monday–Friday, 9am–5pm</span></div><img
+            src="{{ url_for('static',filename='images/campus.jpg') }}" alt="Northstar campus">
+    </aside>
+</div>{% endblock %}

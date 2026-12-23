@@ -1,0 +1,26 @@
+{% extends 'base.html' %}{% block content %}<section class="page-heading"><span class="eyebrow">ABOUT NORTHSTAR</span>
+    <h1>A university for people who ask <span>what if?</span></h1>
+    <p>We bring curious minds together to learn deeply, think generously, and turn ideas into work that matters.</p>
+</section>
+<div class="about-photo-grid"><img src="{{ url_for('static',filename='images/campus.jpg') }}" alt="Campus exterior"><img
+        src="{{ url_for('static',filename='images/students.jpg') }}" alt="Students learning together"></div>
+<section class="mission-grid">
+    <article class="panel"><span class="eyebrow">OUR MISSION</span>
+        <h2>Learning with purpose</h2>
+        <p>Northstar University helps every learner build the knowledge, judgment, and practical skills to contribute to
+            their communities and chosen fields.</p>
+    </article>
+    <article class="panel"><span class="eyebrow">OUR VISION</span>
+        <h2>Progress, made together</h2>
+        <p>We aspire to be a welcoming academic community where bold questions, collaborative discovery, and responsible
+            leadership shape a more hopeful future.</p>
+    </article>
+</section>
+<section class="feature-band about-band">
+    <div><span class="eyebrow">OUR SPACES</span>
+        <h2>Designed for focus.<br>Made for connection.</h2>
+        <p>Find a quiet corner in the library, a team in the studio, or your next great question in class.</p><a
+            class="button button-light" href="{{ url_for('auth.contact') }}">Get in touch →</a>
+    </div><img src="{{ url_for('static',filename='images/library.jpg') }}"
+        alt="Students and books in the university library">
+</section>{% endblock %}

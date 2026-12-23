@@ -1,0 +1,3 @@
+2026-12-04 20:21:41,010 INFO login_success user_id=11
+2026-12-04 20:22:26,537 INFO logout user_id=11
+2026-12-04 20:25:09,265 INFO registration_success user_id=12

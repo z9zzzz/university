@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="Northstar University student and academic portal">
+  <title>{{ title|default('Northstar University') }} · Northstar</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/brand.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">
+  <script defer src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/portal.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('main.home') }}"><img src="{{ url_for('static', filename='images/brand.svg') }}" alt="" width="38" height="38"><span>Northstar <small>UNIVERSITY</small></span></a>
+    {% if current_user.is_authenticated %}
+      <div class="top-actions"><span class="welcome">{{ current_user.full_name }}</span><button class="icon-button" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">◐</button><button class="menu-button" data-menu-toggle aria-label="Open navigation">☰</button><form method="post" action="{{ url_for('auth.logout_page') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-quiet button-small" data-logout type="submit">Sign out</button></form></div>
+    {% else %}
+      <nav class="public-nav"><a href="{{ url_for('auth.about') }}">About</a><a href="{{ url_for('auth.contact') }}">Contact</a><a class="button button-quiet button-small" href="{{ url_for('auth.login_page') }}">Sign in</a><a class="button button-primary button-small" href="{{ url_for('auth.register_page') }}">Apply now</a><button class="icon-button" data-theme-toggle aria-label="Toggle color theme">◐</button></nav>
+    {% endif %}
+  </header>
+  <div class="shell {% if current_user.is_authenticated %}has-sidebar{% endif %}">
+    {% if current_user.is_authenticated %}
+    <aside class="sidebar" data-sidebar>
+      <div class="side-label">WORKSPACE</div>
+      {% if current_user.role == 'admin' %}
+        <a class="side-link" href="{{ url_for('admin.dashboard') }}">◫ <span>Overview</span></a>
+        <div class="side-label">MANAGEMENT</div>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='students') }}">♙ <span>Students</span></a>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='courses') }}">▤ <span>Courses</span></a>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='enrollments') }}">↗ <span>Enrollments</span></a>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='grades') }}">✦ <span>Grades</span></a>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='complaints') }}">◇ <span>Requests</span></a>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='announcements') }}">◉ <span>Announcements</span></a>
+        <a class="side-link" href="{{ url_for('admin.manage', resource='contact-messages') }}">✉ <span>Contact inbox</span></a>
+        <div class="side-label">ACCOUNT</div><a class="side-link" href="{{ url_for('admin.profile') }}">♙ <span>Admin profile</span></a><a class="side-link" href="{{ url_for('admin.settings') }}">⚙ <span>System settings</span></a>
+      {% else %}
+        <a class="side-link" href="{{ url_for('student.dashboard') }}">◫ <span>Overview</span></a>
+        <div class="side-label">MY UNIVERSITY</div>
+        <a class="side-link" href="{{ url_for('student.courses') }}">▤ <span>Explore courses</span></a>
+        <a class="side-link" href="{{ url_for('student.enrollments') }}">↗ <span>My enrollments</span></a>
+        <a class="side-link" href="{{ url_for('student.grades') }}">✦ <span>My grades</span></a>
+        <a class="side-link" href="{{ url_for('student.announcements') }}">◉ <span>Announcements</span></a>
+        <a class="side-link" href="{{ url_for('student.complaints') }}">◇ <span>Help & requests</span></a>
+        <div class="side-label">ACCOUNT</div>
+        <a class="side-link" href="{{ url_for('student.profile') }}">♙ <span>My profile</span></a>
+        <a class="side-link" href="{{ url_for('auth.change_password_page') }}">⚿ <span>Security</span></a>
+      {% endif %}
+      <div class="sidebar-bottom"><span class="status-dot"></span> Academic year 2026–27</div>
+    </aside>
+    {% endif %}
+    <main class="main-content {% if not current_user.is_authenticated %}public-content{% endif %}">
+      {% if config.PENTEST_LAB_MODE %}<div class="lab-warning" role="alert">LOCAL PENTEST LAB MODE IS ENABLED — synthetic training data only. Keep this service on 127.0.0.1.</div>{% endif %}
+      <div class="flash-stack" aria-live="polite">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="toast toast-{{ category }}">{{ message }}</div>{% endfor %}{% endwith %}</div>
+      {% block content %}{% endblock %}
+      <footer class="footer"><span>© {{ current_year }} Northstar University</span><span>Learn with purpose · Grow together</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" data-toast-region aria-live="polite"></div>
+</body>
+</html>
